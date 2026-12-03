@@ -1,11 +1,9 @@
-"""Лабораторная работа № 5. Алгоритм метода наименьших квадратов."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 
-# Таблица 1. Столбцы: y, x1, x2, x3, x4, x5.
 HARVEST = np.array([
     [9.7, 1.59, 0.26, 2.05, 0.32, 0.14],
     [8.4, 0.34, 0.28, 0.46, 0.59, 0.66],
@@ -29,7 +27,6 @@ HARVEST = np.array([
     [8.7, 1.36, 0.26, 0.17, 0.99, 0.42],
 ])
 
-# Таблица 2. Столбцы соответствуют количеству ядер в CORES.
 CORES = np.array([1, 2, 3, 4, 6, 12])
 TIMES = np.array([
     [113, 86, 74, 73, 81, 88],
@@ -60,7 +57,6 @@ TIMES = np.array([
 
 
 def mnk(m, x, y):
-    """Возвращает матрицу измерений C, оператор L и вектор коэффициентов."""
     factors = np.asarray(x, dtype=float)
     if factors.ndim == 1 and m == 1:
         factors = factors[:, None]
@@ -70,7 +66,6 @@ def mnk(m, x, y):
     C = np.column_stack((np.ones(y.size), factors))
     if np.linalg.matrix_rank(C) < m + 1:
         raise ValueError("Столбцы C линейно зависимы.")
-    # Решаем (C.T @ C) @ L = C.T, получая L = (C.T @ C)^(-1) @ C.T.
     L = np.linalg.solve(C.T @ C, C.T)
     return C, L, L @ y
 
@@ -100,7 +95,6 @@ def main():
     print("R² =", r_squared(y, C @ theta))
     print("Пять факторов объясняют примерно половину разброса урожайности.")
 
-    # Каждому измерению времени сопоставляем число ядер его столбца.
     x = np.tile(CORES, TIMES.shape[0])
     t = TIMES.ravel()
     print("Коэффициент Пирсона по всем парам:", np.corrcoef(x, t)[0, 1])
