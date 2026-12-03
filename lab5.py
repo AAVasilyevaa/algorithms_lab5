@@ -98,11 +98,13 @@ def main():
     C, L, theta = mnk(5, HARVEST[:, 1:], y)
     print("Урожайность. Коэффициенты:", theta)
     print("R² =", r_squared(y, C @ theta))
+    print("Пять факторов объясняют примерно половину разброса урожайности.")
 
     # Каждому измерению времени сопоставляем число ядер его столбца.
     x = np.tile(CORES, TIMES.shape[0])
     t = TIMES.ravel()
     print("Коэффициент Пирсона по всем парам:", np.corrcoef(x, t)[0, 1])
+    print("Линейная связь числа ядер со временем запроса слабая и отрицательная.")
     means = TIMES.mean(axis=0)
     C, L, theta = mnk(2, quadratic_factors(CORES), means)
     print("Время запросов. Коэффициенты:", theta)
@@ -110,6 +112,8 @@ def main():
     print("Ядра | Среднее время, с | Модель, с")
     for cores, mean, fitted in zip(CORES, means, C @ theta):
         print(f"{cores:4d} | {mean:15.3f} | {fitted:9.3f}")
+    print("Среднее время сначала убывает, затем растёт. Минимум среди измерений "
+          "достигнут при 4 ядрах. Парабола объясняет около 80 % разброса средних.")
 
     fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
     plot_times(ax, means, theta)
